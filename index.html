@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WSL & Linux Commands Guide</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    header {
+      background-color: #0078d7;
+      color: #fff;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+    nav {
+      margin-top: 8px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 0 20px;
+    }
+    section {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+    }
+    h2 {
+      color: #0078d7;
+      margin-top: 0;
+    }
+    h3 {
+      color: #333;
+    }
+    pre {
+      background: #eee;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 0.95rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #f3f3f3;
+    }
+    ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    code {
+      background: #eee;
+      padding: 3px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧩 WSL & Linux Commands Guide</h1>
+    <nav>
+      <a href="#installation">Installation & Start</a>
+      <a href="#fun">Fun Commands</a>
+      <a href="#limitations">WSL Limitations</a>
+      <a href="#windows">Windows Hardware</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Installation & Start -->
+    <section id="installation">
+      <h2>1️⃣ Installation & Start</h2>
+      <p>WSL (Windows Subsystem for Linux) lets you run a full Linux environment inside Windows — no need for a separate virtual machine.</p>
+
+      <h3>Common WSL Commands</h3>
+      <pre>
+wsl --list --verbose          # List installed distros and versions
+wsl --list --online           # List distros available to install
+wsl -d Ubuntu-22.04           # Start Ubuntu
+wsl -d Ubuntu-22.04 --user root   # Start Ubuntu as root
+ls /home                      # List all user directories
+whoami                        # Show your current logged-in user
+sudo -i                       # Become root temporarily
+exit                          # Leave root or terminal
+      </pre>
+
+      <h3>🧑‍💻 Switching to Root User</h3>
+      <pre>
+sudo -i
+# or
+sudo su
+      </pre>
+      <p>Once inside root, you can perform administrative actions like installing software or resetting passwords.</p>
+
+      <h3>🔐 How to Change User Password (Detailed Steps)</h3>
+      <ol>
+        <li><strong>Step 1:</strong> Exit your current terminal session completely.</li>
+        <li><strong>Step 2:</strong> Open a new PowerShell window and start Ubuntu as root directly:
+          <pre>wsl -d Ubuntu-22.04 --user root</pre>
+        </li>
+        <li><strong>Step 3:</strong> Run the <code>passwd</code> command to change your user’s password:
+          <pre>passwd username</pre>
+          Example:
+          <pre>
+Enter new UNIX password: ********
+Retype new UNIX password: ********
+passwd: password updated successfully
+          </pre>
+        </li>
+        <li><strong>Step 4:</strong> Exit the root session:
+          <pre>exit</pre>
+        </li>
+        <li><strong>Step 5:</strong> Now reopen Ubuntu as your regular user and test with <code>sudo</code> commands.</li>
+      </ol>
+
+      <h3>🧠 Quick Tip:</h3>
+      <ul>
+        <li>If you forgot your username, check users via <code>ls /home</code></li>
+        <li>To make Ubuntu always start as root (not recommended long-term):  
+          <code>wsl -d Ubuntu-22.04 --user root</code></li>
+      </ul>
+    </section>
+
+    <!-- Fun Commands -->
+    <section id="fun">
+      <h2>2️⃣ Fun Commands</h2>
+      <p>Before installing fun packages, make sure your system packages are up-to-date:</p>
+      <pre>sudo apt update
+sudo apt upgrade -y</pre>
+
+      <p>Now install fun packages:</p>
+      <table>
+        <tr><th>Command</th><th>Description</th></tr>
+        <tr><td><code>sudo apt install sl -y</code><br><code>sl</code></td><td>Steam locomotive (train animation)</td></tr>
+        <tr><td><code>sudo apt install cmatrix -y</code><br><code>cmatrix</code></td><td>Matrix-style digital rain</td></tr>
+        <tr><td><code>sudo apt install cowsay -y</code><br><code>cowsay "Hello WSL!"</code></td><td>Talking ASCII cow</td></tr>
+        <tr><td><code>sudo apt install figlet -y</code><br><code>figlet "Hello World"</code></td><td>Big ASCII text banners</td></tr>
+        <tr><td><code>sudo apt install fortune -y</code><br><code>fortune</code></td><td>Random quotes, jokes, or proverbs</td></tr>
+      </table>
+
+      <p><strong>Combine for fun:</strong></p>
+      <pre>fortune | cowsay | lolcat</pre>
+    </section>
+
+    <!-- WSL Limitations -->
+    <section id="limitations">
+  <h2>3️⃣ WSL Limitations & Hardware Visibility</h2>
+  <p>
+    Windows Subsystem for Linux 2 (WSL2) is a **lightweight virtual machine** running a Linux kernel on top of Windows. 
+    This architecture makes it very fast and lightweight compared to traditional VMs, but it comes with some limitations:
+  </p>
+  <ul>
+    <li><strong>Virtualization Layer:</strong> WSL2 runs inside a virtualized environment. This means that hardware like USB devices, certain GPUs, or motherboard sensors are **not fully accessible** directly from Linux.</li>
+    <li><strong>Shared Resources:</strong> CPU, RAM, and disk are shared between Windows and WSL2. Commands like <code>free -h</code> and <code>lsblk</code> will show memory and disks allocated to WSL, but not the complete hardware stats of your PC.</li>
+    <li><strong>GPU Access:</strong> GPU access is limited, but WSL2 now supports GPU compute for CUDA/OpenCL (mainly for AI/ML tasks), although detailed hardware monitoring is still restricted.</li>
+    <li><strong>Network:</strong> WSL2 has its own virtual network adapter. Commands like <code>ifconfig</code> or <code>ip addr</code> show virtual network interfaces instead of physical network card details.</li>
+    <li><strong>Full Hardware Access:</strong> For complete CPU, motherboard, battery, fan, or peripheral details, you need to query Windows directly using commands like <code>systeminfo</code>, <code>dxdiag</code>, or <code>wmic</code>.</li>
+  </ul>
+
+  <h3>What You Can See from WSL2</h3>
+  <ul>
+    <li>CPU cores and architecture via <code>lscpu</code></li>
+    <li>Memory available to Linux via <code>free -h</code></li>
+    <li>Mounted disks/partitions via <code>lsblk</code></li>
+    <li>Virtualized PCI devices via <code>lspci</code></li>
+    <li>Linux system summary using tools like <code>neofetch</code></li>
+  </ul>
+
+  <h3>Why This Matters</h3>
+  <p>
+    Understanding these limitations is important when running tasks that require **full hardware control**, such as monitoring temperature sensors, accessing specialized PCI cards, or using USB devices in Linux. 
+    WSL2 is excellent for development, scripting, and running most Linux applications, but for **hardware-intensive operations**, you may need a dual-boot setup or a full VM.
+  </p>
+</section>
+    </section>
+
+    <!-- Windows Hardware -->
+    <section id="windows">
+      <h2>4️⃣ Full Laptop Hardware (via Windows)</h2>
+      <p>To see complete hardware details, use these commands inside <strong>Windows PowerShell</strong> or <strong>CMD</strong>:</p>
+
+      <table>
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr><td><code>systeminfo</code></td><td>OS version, CPU, RAM, BIOS, network info</td></tr>
+        <tr><td><code>dxdiag</code></td><td>DirectX Diagnostic Tool (GPU, display, audio)</td></tr>
+        <tr><td><code>wmic cpu get name,numberofcores,maxclockspeed</code></td><td>CPU details</td></tr>
+        <tr><td><code>wmic memorychip get capacity,devicelocator</code></td><td>RAM module info</td></tr>
+        <tr><td><code>wmic diskdrive get model,size</code></td><td>Disk drives and storage size</td></tr>
+        <tr><td><code>wmic path Win32_Battery get EstimatedChargeRemaining,Status</code></td><td>Laptop battery percentage and status</td></tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
